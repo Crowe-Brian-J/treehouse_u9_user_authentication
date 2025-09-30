@@ -55,7 +55,13 @@ exports.authenticateUser = async (req, res, next) => {
     message = 'Auth header not found'
   }
 
-  // Or if user authentication succeeded...
-  //-- Call the next() method.
-  next()
+  // Final if...else for authentication failure
+  if (message) {
+    console.warn(message)
+    res.status(401).json({ message: 'Access Denied' })
+  } else {
+    // Or if user authentication succeeded...
+    //-- Call the next() method.
+    next()
+  }
 }
